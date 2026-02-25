@@ -1,10 +1,9 @@
 const express = require("express");
 const app = express();
 
-//to reach static files like CSS in folder "public"
 app.use(express.static("public"))
 app.use(express.urlencoded({ extended: true }));
-//to read from the HTML file for bmi form
+
 app.get("/", (req, res)=>{
     res.sendFile(__dirname + "/index.html");
 });
@@ -14,6 +13,10 @@ app.post("/calculate-bmi", (req, res)=>{
     const height = parseFloat(req.body.height);
     const weight = parseFloat(req.body.weight);
 
+    if ( weight <= 0 || height <= 0) {
+        return res.status(400).send(`<script>alert("Error: type invalid values")</script>`);
+    }
+    
     const bmi = weight / (height*height);
     let result = "";
     let color;
@@ -41,9 +44,11 @@ app.post("/calculate-bmi", (req, res)=>{
         </div>
         </div>
         `);
-
 });
-
+app.get("/about/:id", (req, res)=>{
+    res.send(`Hello user ${req.params.id}`)
+}
+)
 app.listen(3000, () => {
     console.log("Server is running on http://localhost:3000")
 })
