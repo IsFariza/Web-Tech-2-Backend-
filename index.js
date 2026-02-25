@@ -24,7 +24,7 @@ const Blog = mongoose.model("Blog", blogSchema);
 
 app.post('/blogs', async(req, res) => {
     if (!req.body.title || !req.body.body){
-        return res.status(400).send("Tutle and Body are required")
+        return res.status(400).send("Title and Body are required")
     }
 
     const blog = new Blog({
