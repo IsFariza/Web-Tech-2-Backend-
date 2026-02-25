@@ -25,6 +25,7 @@ const Blog = mongoose.model("Blog", blogSchema);
 app.post('/blogs', async(req, res) => {
     if (!req.body.title || !req.body.body){
         return res.status(400).send("Title and Body are required")
+
     }
 
     const blog = new Blog({
@@ -34,7 +35,9 @@ app.post('/blogs', async(req, res) => {
         createdAt: Date.now(),
         updatedAt: Date.now()
     })
+
     if(blog.author=="") blog.author = "Anonymous";
+
 
     await blog.save()
     res.status(201).send(blog)

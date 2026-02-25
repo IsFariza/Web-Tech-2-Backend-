@@ -1,5 +1,6 @@
 
 const form = document.getElementById("blogForm");
+
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     await addBlog();
@@ -39,10 +40,9 @@ async function addBlog(){
 async function fetchBlogs() {
     const response = await (await fetch("http://localhost:3000/blogs")).json();
     const container = document.getElementById("blogs");
-    
+
     container.innerHTML = "";
-    response.forEach((blog) => {
-        
+    for (let blog of response) {
         container.innerHTML += `
             <div id="createdBlogs">
                 <h3>${blog.title}</h3>
@@ -54,8 +54,9 @@ async function fetchBlogs() {
                 <button class="btn btn-secondary" onclick="updateBlog('${blog._id}', '${blog.title}', '${blog.body}', '${blog.author}')">Edit</button>
             </div>
         `;
-    })
-     
+
+    }
+
 }
 
 async function deleteBlog(id){
@@ -98,4 +99,5 @@ async function updateBlog(id, title, body, author){
     };
 }
 
-fetchBlogs();
+
+
