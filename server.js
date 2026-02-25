@@ -1,4 +1,4 @@
-// //runs on teh server, fetches data from api and process logic
+
 require("dotenv").config();
 const axios = require("axios");
 const express = require("express");
@@ -24,13 +24,7 @@ app.get("/api/random-user", async (req, res)=>{
             picture: user.picture.medium
         };
 
-        const responseCountry = await axios.get(`https://restcountries.com/v3.1/name/${user.location.country}`,
-            {
-                headers: {
-                    Authorization: process.env.CONTRYLAYER_API_KEY
-                }
-            }
-        );
+        const responseCountry = await axios.get(`https://restcountries.com/v3.1/name/${user.location.country}`);
         const country = responseCountry.data[0];
 
         const countryData = {
@@ -52,23 +46,22 @@ app.get("/api/random-user", async (req, res)=>{
             KZT: exchangeRates.KZT
         }
 
-
         const responseNews = await axios.get("https://newsapi.org/v2/everything", {
             params: {
                 q: countryData.name,
                 language: "en",
-                pageSize: 5
+                pageSize: 7
             },
             headers: {
                 Authorization: process.env.NEWS_API_KEY
             }
         });
         const newsData = [];
-        for(let i=0; i<5; i++){
+        for(let i=0; i<7; i++){
             const article = responseNews.data.articles[i];
             const newsDetails={
                 title: article.title,
-                image: article.urlToImage ? article.urlToImage : "",
+                image: article.urlToImage,
                 description: article.description,
                 url: article.url
             };

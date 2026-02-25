@@ -1,4 +1,4 @@
-//runs in client's browser, fetches data from server and displays it with DOM
+
 function getRandomUser(){
     fetch("/api/random-user")
     .then(response => response.json())
@@ -71,6 +71,18 @@ function getRandomUser(){
                         <p>${news[4].description}</p>
                         <a href="${news[4].url}">Read more</a>
                     </div>
+                    <div class="news-card">
+                        <h4>${news[5].title}</h4>
+                        <img src="${news[5].image}">
+                        <p>${news[5].description}</p>
+                        <a href="${news[5].url}">Read more</a>
+                    </div>
+                    <div class="news-card">
+                        <h4>${news[6].title}</h4>
+                        <img src="${news[6].image}">
+                        <p>${news[6].description}</p>
+                        <a href="${news[6].url}">Read more</a>
+                    </div>
                 </div>
             </div>
         `;
@@ -80,4 +92,8 @@ function getRandomUser(){
     }).catch(error=> console.error(error));
 }
 document.getElementById("getUserBtn").addEventListener("click", getRandomUser);
+
+
+
+
 
